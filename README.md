@@ -110,7 +110,7 @@ APP_REPO=https://github.com/josejuansanchez/iaw-practica-lamp.git
  
 `DB_HOST` e `IP_CLIENTE_MYSQL` valen `localhost` porque la base de datos y Apache están en la misma máquina. Tienen que coincidir entre sí: un usuario de MySQL se define por su nombre **y** por desde dónde se conecta.
  
-### 4.6 Qué hace `deploy.sh`, en cristiano
+### 4.6 Qué hace `deploy.sh`
  
 1. Descarga la aplicación a una carpeta temporal (`/tmp`).
 2. Copia los archivos de la aplicación a `/var/www/html`, la carpeta que Apache publica.
