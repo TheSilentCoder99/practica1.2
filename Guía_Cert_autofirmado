@@ -1,0 +1,13 @@
+# HTTPS con certificado SSL/TLS autofirmado en Apache
+
+## Qué se hace
+1. Generar clave privada y certificado autofirmado con `openssl req -x509` usando los datos de `.env` (`OPENSSL_*`).
+2. Configurar `<VirtualHost *:443>` con `SSLEngine on`, `SSLCertificateFile` y `SSLCertificateKeyFile`.
+3. Redirigir peticiones de `<VirtualHost *:80>` a `https://` (`301`) con `RewriteEngine On`, `RewriteCond %{HTTPS} off` y `RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]`.
+4. Activar módulos `ssl` y `rewrite`, habilitar el sitio SSL, validar con `apache2ctl configtest` y reiniciar `apache2`.
+
+## Comprobaciones clave
+- `openssl x509 -in /etc/ssl/certs/apache-selfsigned.crt -noout -subject -dates`
+- `sudo apache2ctl configtest`
+- `curl -I http://localhost/` (debe devolver `301` a `https://`)
+- Abrir `https://<IP_ELASTICA>` en el navegador y aceptar el aviso por ser autofirmado.
